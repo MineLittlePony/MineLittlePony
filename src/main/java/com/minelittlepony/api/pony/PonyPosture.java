@@ -10,6 +10,7 @@ import net.minecraft.block.StairsBlock;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.registry.tag.FluidTags;
+import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
@@ -87,6 +88,10 @@ public final class PonyPosture {
     }
 
     public static boolean hasSeaponyForm(LivingEntity entity) {
+        if (entity instanceof PreviewModel preview) {
+            return preview.getForm() == PonyForm.SEAPONY;
+        }
+
         return getRace(entity) == Race.SEAPONY || hasSkinVariant(entity, DefaultPonySkinHelper.SEAPONY_SKIN_TYPE_ID);
     }
 
