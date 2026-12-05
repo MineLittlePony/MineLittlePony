@@ -42,6 +42,8 @@ public class MineLPHDSkins extends ClientSkinsProxy implements ClientModInitiali
 
     @Override
     public void onInitializeClient() {
+        SkinsProxy.INSTANCE = this;
+
         PonySettingsScreen.buttonFactory = this::renderOption;
 
         seaponySkinType = SkinType.register(DefaultPonySkinHelper.SEAPONY_SKIN_TYPE_ID, Items.COD_BUCKET.getDefaultStack());
