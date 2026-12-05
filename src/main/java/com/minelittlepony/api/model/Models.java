@@ -25,9 +25,10 @@ public class Models<T extends LivingEntity, M extends PonyModel<?>> {
 
     private final M body;
 
+    @SuppressWarnings("unchecked")
     public Models(PlayerModelKey<T, ? super M> playerModelKey, boolean slimArms, @Nullable Consumer<M> initializer) {
         this.armorFactory = playerModelKey.armorFactory();
-        this.body = playerModelKey.getKey(slimArms).createModel();
+        this.body = (M)playerModelKey.getKey(slimArms).createModel();
         if (initializer != null) {
             initializer.accept(this.body);
         }
