@@ -20,6 +20,7 @@ import com.mojang.authlib.minecraft.MinecraftProfileTextures;
  */
 public class SkinsProxy {
     public static SkinsProxy INSTANCE = new SkinsProxy();
+    private static final SkinsProxy DEFAULT = INSTANCE;
 
     private final LoadingCache<GameProfile, GameProfile> profileCache = CacheBuilder.newBuilder()
             .expireAfterAccess(30, TimeUnit.SECONDS)
@@ -33,6 +34,9 @@ public class SkinsProxy {
     }
 
     protected SkinsProxy() {
+        if (INSTANCE == DEFAULT) {
+            INSTANCE = this;
+        }
     }
 
     @Nullable

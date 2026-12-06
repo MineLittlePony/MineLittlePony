@@ -2,7 +2,6 @@ package com.minelittlepony.client;
 
 import com.minelittlepony.api.config.PonyConfig;
 import com.minelittlepony.api.events.ClientChannel;
-import com.minelittlepony.api.pony.SkinsProxy;
 import com.minelittlepony.client.model.ModelType;
 import com.minelittlepony.client.model.armour.ArmourTextureResolver;
 import com.minelittlepony.client.render.MobRenderers;
@@ -55,7 +54,6 @@ public class MineLittlePony implements ClientModInitializer {
 
     public MineLittlePony() {
         instance = this;
-        SkinsProxy.INSTANCE = new ClientSkinsProxy();
     }
 
     /**
@@ -90,6 +88,8 @@ public class MineLittlePony implements ClientModInitializer {
         // general events
         ClientTickEvents.END_CLIENT_TICK.register(this::onTick);
         ScreenInitCallback.EVENT.register(this::onScreenInit);
+
+        new ClientSkinsProxy();
 
         config.load();
         config.onChangedExternally(c -> initialized = false);
