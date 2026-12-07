@@ -8,6 +8,8 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.Identifier;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.Nullable;
 
 import com.google.common.cache.*;
@@ -19,8 +21,8 @@ import com.mojang.authlib.minecraft.MinecraftProfileTextures;
  * Proxy handler for getting player skin data from HDSkins
  */
 public class SkinsProxy {
-    public static SkinsProxy INSTANCE = new SkinsProxy();
-    private static final SkinsProxy DEFAULT = INSTANCE;
+    private static final Logger LOGGER = LogManager.getLogger("MineLittlePony/SkinsProxy");
+    private static SkinsProxy INSTANCE = new SkinsProxy();
 
     private final LoadingCache<GameProfile, GameProfile> profileCache = CacheBuilder.newBuilder()
             .expireAfterAccess(30, TimeUnit.SECONDS)
@@ -34,9 +36,14 @@ public class SkinsProxy {
     }
 
     protected SkinsProxy() {
-        if (INSTANCE == DEFAULT) {
+        if (INSTANCE == null || INSTANCE.priority() < priority()) {
+            LOGGER.info("Registering skins proxy: {} -> {}", INSTANCE == null ? "none" : INSTANCE.getClass().getName(), getClass().getName());
             INSTANCE = this;
         }
+    }
+
+    protected int priority() {
+        return -1;
     }
 
     @Nullable
