@@ -12,7 +12,7 @@ jobs:
       - name: Set up JDK
         uses: actions/setup-java@v1
         with:
-          java-version: 21
+          java-version: 27
       - name: Build Gradle
         uses: eskatos/gradle-command-action@v1
         with:
