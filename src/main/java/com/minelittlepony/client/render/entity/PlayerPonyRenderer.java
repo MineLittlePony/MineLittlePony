@@ -142,13 +142,13 @@ public class PlayerPonyRenderer<Player extends Avatar & ClientAvatarEntity>
     }
 
     @Override
-    public final void renderRightHand(PoseStack matrices, SubmitNodeCollector queue, int light, Identifier skinTexture, boolean sleeveVisible) {
-        renderArm(matrices, queue, light, skinTexture, sleeveVisible, HumanoidArm.RIGHT);
+    public final void submitRightHand(PoseStack matrices, SubmitNodeCollector queue, int light, Identifier skinTexture, boolean sleeveVisible) {
+        submitArm(matrices, queue, light, skinTexture, sleeveVisible, HumanoidArm.RIGHT);
     }
 
     @Override
-    public final void renderLeftHand(PoseStack matrices, SubmitNodeCollector queue, int light, Identifier skinTexture, boolean sleeveVisible) {
-        renderArm(matrices, queue, light, skinTexture, sleeveVisible, HumanoidArm.LEFT);
+    public final void submitLeftHand(PoseStack matrices, SubmitNodeCollector queue, int light, Identifier skinTexture, boolean sleeveVisible) {
+        submitArm(matrices, queue, light, skinTexture, sleeveVisible, HumanoidArm.LEFT);
     }
 
     @Nullable
@@ -196,7 +196,7 @@ public class PlayerPonyRenderer<Player extends Avatar & ClientAvatarEntity>
         return pos.add(vec.x, vec.y, vec.z);
     }
 
-    protected void renderArm(PoseStack stack, SubmitNodeCollector queue, int light, Identifier skinTexture, boolean sleeveVisible, HumanoidArm side) {
+    protected void submitArm(PoseStack stack, SubmitNodeCollector queue, int light, Identifier skinTexture, boolean sleeveVisible, HumanoidArm side) {
         LocalPlayer player = Minecraft.getInstance().player;
 
         var renderer = MineLittlePony.getInstance().getRenderDispatcher().getPonyRenderer(player);

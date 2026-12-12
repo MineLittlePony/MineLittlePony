@@ -202,9 +202,9 @@ public class PonySettingsScreen extends GameGui {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float tickDelta) {
-        super.extractRenderState(context, mouseX, mouseY, tickDelta);
-        content.extractRenderState(context, mouseX, mouseY, tickDelta);
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        super.extractRenderState(context);
+        content.extractRenderState(context);
     }
 
     @Override

@@ -42,7 +42,7 @@ class LegendOverlayWidget implements Carousel.Element, ITextContext {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, Bounds bounds, int mouseX, int mouseY, Quaternionf rotation) {
+    public void extractRenderState(GuiGraphicsExtractor context, Bounds bounds, Quaternionf rotation) {
         PonyData data = Pony.getManager().getPony(player.get().playerState.skin.body().texturePath()).metadata();
         int[] index = new int[1];
         data.attributes().forEach((key, value) -> {
@@ -51,7 +51,7 @@ class LegendOverlayWidget implements Carousel.Element, ITextContext {
             int x = frame.left;
             int y = frame.top + (i * 10 + 20);
             context.pose().translate(x, y);
-            drawLegendBlock(context, i, x, y, mouseX - x, mouseY - y, key, value);
+            drawLegendBlock(context, i, x, y, context.mouseX() - x, context.mouseY() - y, key, value);
             context.pose().popMatrix();
         });
     }

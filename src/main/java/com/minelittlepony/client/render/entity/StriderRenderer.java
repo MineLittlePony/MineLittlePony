@@ -5,7 +5,6 @@ import net.minecraft.client.renderer.entity.layers.SimpleEquipmentLayer;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.monster.Strider;
@@ -47,7 +46,7 @@ public class StriderRenderer extends MobRenderer<Strider, StriderRenderer.State,
         state.uuid = entity.getUUID();
         state.cold = entity.isSuffocating();
         state.saddleStack = entity.getItemBySlot(EquipmentSlot.SADDLE);
-        state.flailAmount = 1 + (float)Mth.clamp(entity.getDeltaMovement().y * 10, 0, 7);
+        state.flailAmount = 1 + (float)Math.clamp(entity.getDeltaMovement().y * 10, 0, 7);
         state.walkAnimationSpeed *= 2;
         state.walkAnimationPos *= 1.5F;
     }

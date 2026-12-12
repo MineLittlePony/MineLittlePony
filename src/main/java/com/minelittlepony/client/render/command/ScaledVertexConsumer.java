@@ -99,21 +99,21 @@ final class ScaledVertexConsumer implements VertexConsumer {
     }
 
     @Override
-    public void putBlockBakedQuad(float x, float y, float z, BakedQuad quad, QuadInstance instance) {
+    public void putBakedQuad(PoseStack.Pose pose, BakedQuad quad, QuadInstance instance) {
         float sc = scale / 32F;
         instance.setColor(color);
         instance.setOverlayCoords(OverlayTexture.NO_OVERLAY);
         instance.setLightCoords(LightCoordsUtil.FULL_BRIGHT);
-        buffer.putBlockBakedQuad(x, y, z, VertexTransforms.inflateQuad(quad, VertexTransforms.materialOf(quad.materialInfo(), renderType, Transparency.TRANSLUCENT), sc), instance);
+        buffer.putBakedQuad(pose, VertexTransforms.inflateQuad(quad, VertexTransforms.materialOf(quad.materialInfo(), renderType, Transparency.TRANSLUCENT), sc), instance);
     }
 
     @Override
-    public void putBakedQuad(PoseStack.Pose matrixEntry, BakedQuad quad, QuadInstance instance) {
+    public void putBakedQuadWithGlint(final PoseStack.Pose pose, final BakedQuad quad, final QuadInstance instance, final PoseStack.Pose sheetedDecalPose) {
         float sc = scale / 32F;
         instance.setColor(color);
         instance.setOverlayCoords(OverlayTexture.NO_OVERLAY);
         instance.setLightCoords(LightCoordsUtil.FULL_BRIGHT);
-        buffer.putBakedQuad(matrixEntry, VertexTransforms.inflateQuad(quad, VertexTransforms.materialOf(quad.materialInfo(), renderType, Transparency.TRANSLUCENT), sc), instance);
+        buffer.putBakedQuadWithGlint(pose, VertexTransforms.inflateQuad(quad, VertexTransforms.materialOf(quad.materialInfo(), renderType, Transparency.TRANSLUCENT), sc), instance, sheetedDecalPose);
     }
 
     // Sodium

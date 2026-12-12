@@ -97,7 +97,7 @@ public class PonifiedEquipmentRenderer extends EquipmentLayerRenderer {
     }
 
     @Override
-    public <S> void renderLayers(
+    public <S> int renderLayers(
             EquipmentClientInfo.LayerType layerType,
             ResourceKey<EquipmentAsset> assetKey,
             Model<? super S> model,
@@ -108,18 +108,17 @@ public class PonifiedEquipmentRenderer extends EquipmentLayerRenderer {
             int light,
             @Nullable Identifier texture,
             int outlineColor,
-            int initialOrder
+            int order
         ) {
         EquipmentSlot slot = layerType == EquipmentClientInfo.LayerType.WINGS ? EquipmentSlot.CHEST : EquipmentSlot.BODY;
         EquipmentClientInfo equipmentInfo = modelLoader.get(assetKey);
         List<EquipmentClientInfo.Layer> layers = equipmentInfo.getLayers(layerType);
-        if (!layers.isEmpty()) {
+        if (layers.isEmpty()) {
             ArmourRendererPlugin plugin = ArmourRendererPlugin.INSTANCE.get();
 
             int i = DyedItemColor.getOrDefault(stack, 0);
             float alpha = plugin.getArmourAlpha(slot, layerType);
             boolean hasGlint = plugin.getGlintAlpha(slot, stack) > 0;
-            int order = initialOrder;
 
             if (alpha > 0) {
                 for (EquipmentClientInfo.Layer layer : layers) {
@@ -151,9 +150,10 @@ public class PonifiedEquipmentRenderer extends EquipmentLayerRenderer {
                 }
             }
         }
+        return order;
     }
 
-    public <S extends PonyRenderState, V extends ClientPonyModel<S>> void renderLayers(
+    public <S extends PonyRenderState, V extends ClientPonyModel<S>> int renderLayers(
             EquipmentSlot equipmentSlot,
             EquipmentClientInfo.LayerType layerType,
             ResourceKey<EquipmentAsset> assetId,
@@ -166,11 +166,11 @@ public class PonifiedEquipmentRenderer extends EquipmentLayerRenderer {
             int outlineColor,
             int initialOrder
         ) {
-        renderLayers(equipmentSlot, layerType, assetId, entity, models, stack, matrices, queue, light, null, outlineColor, initialOrder);
+        return renderLayers(equipmentSlot, layerType, assetId, entity, models, stack, matrices, queue, light, null, outlineColor, initialOrder);
     }
 
     @SuppressWarnings("unchecked")
-    public <S extends PonyRenderState, V extends ClientPonyModel<S>> void renderLayers(
+    public <S extends PonyRenderState, V extends ClientPonyModel<S>> int renderLayers(
             EquipmentSlot equipmentSlot,
             EquipmentClientInfo.LayerType layerType,
             ResourceKey<EquipmentAsset> assetId,
@@ -182,10 +182,10 @@ public class PonifiedEquipmentRenderer extends EquipmentLayerRenderer {
             int light,
             @Nullable Identifier texture,
             int outlineColor,
-            int initialOrder
+            int order
         ) {
         if (!shouldRender(equipmentSlot, layerType)) {
-            return;
+            return order;
         }
         EquipmentClientInfo equipmentInfo = modelLoader.get(assetId);
         List<EquipmentClientInfo.Layer> layers = equipmentInfo.getLayers(layerType);
@@ -196,7 +196,6 @@ public class PonifiedEquipmentRenderer extends EquipmentLayerRenderer {
             int defaultColor = DyedItemColor.getOrDefault(stack, 0);
             float armorAlpha = plugin.getArmourAlpha(equipmentSlot, layerType);
             boolean hasGlint = plugin.getGlintAlpha(equipmentSlot, stack) > 0;
-            int order = initialOrder;
 
             if (armorAlpha > 0) {
                 for (EquipmentClientInfo.Layer layer : layers) {
@@ -237,6 +236,8 @@ public class PonifiedEquipmentRenderer extends EquipmentLayerRenderer {
                 }
             }
         }
+
+        return order;
     }
 
     private static int getDyeColor(EquipmentClientInfo.Layer layer, int dyeColor) {

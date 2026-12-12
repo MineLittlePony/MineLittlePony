@@ -2,19 +2,24 @@ package com.minelittlepony.client.render;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.*;
-import net.minecraft.client.renderer.oit.OitPipelineSet;
+import net.minecraft.client.renderer.oit.OitStage;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant;
 import net.minecraft.client.renderer.rendertype.*;
 import net.minecraft.client.renderer.rendertype.RenderSetup.OutlineProperty;
 import net.minecraft.client.renderer.texture.*;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.*;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.renderpearl.api.pipeline.*;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.function.*;
 
@@ -26,52 +31,57 @@ import com.minelittlepony.client.render.command.MagicOverlayRenderCommandQueue;
 import com.minelittlepony.common.util.render.RenderLayerUtil;
 
 public final class MagicGlow {
-
-    public static final RenderPipeline.Snippet ENTITY_MAGIC_GLOW_SNIPPET = RenderPipeline.builder()
-            .withVertexShader(MineLittlePony.id("core/magic"))
-            .withFragmentShader(MineLittlePony.id("core/magic"))
-            .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
-            .withCull(false) /*added*/
-            .withVertexBinding(0, DefaultVertexFormat.ENTITY)
-            .withPrimitiveTopology(PrimitiveTopology.QUADS)
-            .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
-            .buildSnippet();
-    public static final RenderPipeline.Snippet OIT_MATRICES_FOG_SNIPPET = RenderPipeline.builder()
-            .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
-            .withBindGroupLayout(BindGroupLayouts.FOG)
-            .buildSnippet();
-
-    public static final RenderPipeline /*EYES*/ ENTITY_MAGIC_GLOW_PIPELINE = RenderPipelines.register(
-        RenderPipeline.builder(ENTITY_MAGIC_GLOW_SNIPPET, RenderPipelines.MATRICES_FOG_SNIPPET)
-            .withLocation("pipeline/magic_glow")
-            .withColorTargetState(new ColorTargetState(BlendFunction.LIGHTNING)) /*changed from TRANSLUCENT */
-            .build()
-    );
-    public static final OitPipelineSet /*IOT_EYES*/ OIT_ENTITY_MAGIC_GLOW_PIPELINE = RenderPipelines.register(
-        OitPipelineSet.builder("minelp_magic_glow", RenderPipeline.builder(ENTITY_MAGIC_GLOW_SNIPPET, OIT_MATRICES_FOG_SNIPPET))
-            .build()
-    );
+    public static RenderPipeline magicOit(final OitStage stage) {
+        return RenderPipelines.dynamicPipeline(stage,
+            "minelp_magic_glow",
+            oitStage -> RenderPipelines.finishDynamicPipeline(
+                RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
+                    .withBindGroupLayout(BindGroupLayouts.PROJECTION)
+                    .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
+                    .withBindGroupLayout(BindGroupLayouts.FOG)
+                    .withVertexShader(MineLittlePony.id("core/magic"))
+                    .withFragmentShader(MineLittlePony.id("core/magic"))
+                    .withVertexBinding(0, DefaultVertexFormat.ENTITY)
+                    .withPrimitiveTopology(PrimitiveTopology.QUADS)
+                    .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
+                    .withCull(false) /*added*/,
+                "minelp_magic_glow",
+                true,
+                oitStage,
+                nonOitBuilder -> nonOitBuilder
+                    .withColorTargetState(new ColorTargetState(BlendFunction.LIGHTNING)/*changed from TRANSLUCENT */)
+                    .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false)),
+                null, null, null, null
+            )
+        );
+    }
 
     private static final Identifier NO_TEXTURE_ID = MineLittlePony.id("magic_solid");
     private static final Supplier<Identifier> EMPTY_TEXTURE = Suppliers.memoize(() -> {
-        NativeImage image = new NativeImage(1, 1, false);
-        image.setPixel(0, 0, CommonColors.WHITE);
-        var texture = new DynamicTexture(() -> "Solid Color", image);
-        texture.upload();
-        Minecraft.getInstance().getTextureManager().register(NO_TEXTURE_ID, texture);
+        Minecraft.getInstance().getTextureManager().registerProvider(NO_TEXTURE_ID, new TextureProvider2d() {
+            @Override
+            public TextureContents prepareState(final ResourceManager resourceManager, final Identifier identifier) throws IOException {
+                NativeImage image = new NativeImage(1, 1, false);
+                image.setPixel(0, 0, CommonColors.WHITE);
+                return new TextureContents(image, null);
+            }
+        });
         return NO_TEXTURE_ID;
     });
 
-
     private static final BiFunction<Boolean, Identifier, RenderType> TEXTURED = Util.memoize((shaders, texture) -> {
-        return RenderType.create("mlp_magic_glow_textured", RenderSetup.builder(shaders ? RenderPipelines.EYES : ENTITY_MAGIC_GLOW_PIPELINE)
-            .setOitPipelines(shaders ? RenderPipelines.OIT_EYES : OIT_ENTITY_MAGIC_GLOW_PIPELINE)
-            .withTexture("Sampler0", texture)
-            .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
-            .setOutline(OutlineProperty.NONE)
-            .sortOnUpload()
-            .createRenderSetup()
-        );
+        return RenderType.create(
+                "mlp_magic_glow_textured",
+                RenderSetup.builder(stage ->
+                        shaders ? RenderPipelines.entity(new RenderPipelines.EntityParameters(EntityRenderPipelineVariant.EYES, stage))
+                                : magicOit(stage)
+                    )
+                    .withTexture("Sampler0", texture)
+                    .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
+                    .setOutline(OutlineProperty.NONE)
+                    .sortOnUpload()
+                    .createRenderSetup()
+            );
     });
 
     public static RenderType getRenderLayer() {

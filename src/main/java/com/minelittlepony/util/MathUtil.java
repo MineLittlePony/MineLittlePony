@@ -15,7 +15,11 @@ public interface MathUtil {
     }
 
     static double clampLimit(double num, double limit) {
-        return Mth.clamp(num, -limit, limit);
+        return Math.clamp(num, -limit, limit);
+    }
+
+    static float clampedRound(float value, float min, float max, float magnitude) {
+        return Math.round(Math.clamp(value, min, max) * magnitude) / magnitude;
     }
 
     static int mod(int value, int mod) {

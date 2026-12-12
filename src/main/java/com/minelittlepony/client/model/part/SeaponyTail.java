@@ -31,7 +31,7 @@ public class SeaponyTail implements SubModel<PonyRenderState>, MsonModel {
         tailTip.xRot = rotation;
         tailFins.xRot = rotation - Mth.HALF_PI;
 
-        float turn = Mth.clamp(state.attributes.motionRoll * 0.05F + state.wobbleAmount, -0.4F, 0.4F);
+        float turn = Math.clamp(state.attributes.motionRoll * 0.05F + state.wobbleAmount, -0.4F, 0.4F);
 
         tailBase.yRot = turn;
         turn /= 2F;

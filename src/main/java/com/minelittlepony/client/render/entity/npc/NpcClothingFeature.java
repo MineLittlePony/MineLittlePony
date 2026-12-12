@@ -65,7 +65,7 @@ class NpcClothingFeature<
     public Identifier getMergedTexture(S state) {
         ResourceKey<VillagerType> type = state.type;
         ResourceKey<VillagerProfession> profession = state.profession;
-        int level = Mth.clamp(state.level, 1, LEVEL_TO_ID.size());
+        int level = Math.clamp(state.level, 1, LEVEL_TO_ID.size());
 
         Identifier typeId = type.identifier();
         Identifier profId = profession.identifier();

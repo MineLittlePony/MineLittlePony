@@ -34,7 +34,7 @@ public class VexRenderer extends MobRenderer<Vex, VexRenderer.State, ParaspriteM
     public void extractRenderState(Vex entity, State state, float tickDelta) {
         super.extractRenderState(entity, state, tickDelta);
         state.uuid = entity.getUUID();
-        state.bodyPitch = Mth.clamp((float)entity.getDeltaMovement().horizontalDistance() * 0.1F, 0, 0.1F);
+        state.bodyPitch = Math.clamp((float)entity.getDeltaMovement().horizontalDistance() * 0.1F, 0, 0.1F);
         state.jawOpenAmount = Interpolator.linear(state.uuid).interpolate("jawOpen", entity.isCharging() ? 1 : 0, 10);
         state.wingRoll = 1 + (Mth.cos(state.ageInTicks) / 3F) + 0.3F;
         state.wingYaw = 1 - (Mth.sin(state.ageInTicks) / 2F);

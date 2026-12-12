@@ -1,13 +1,13 @@
 package com.minelittlepony.api.config;
 
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 
 import com.google.gson.GsonBuilder;
 import com.minelittlepony.api.pony.meta.*;
 import com.minelittlepony.common.client.gui.VisibilityMode;
 import com.minelittlepony.common.util.GamePaths;
 import com.minelittlepony.common.util.settings.*;
+import com.minelittlepony.util.MathUtil;
 
 import java.nio.file.Path;
 import java.util.HashSet;
@@ -124,7 +124,7 @@ public class PonyConfig extends Config {
             f = 0.9F;
         }
 
-        f = Math.round(Mth.clamp(f, 0.1F, 3) * 100F) / 100F;
+        f = MathUtil.clampedRound(f, 0.1F, 3, 100);
 
         scaleFactor.set(f);
         showscale.set(f != 1);

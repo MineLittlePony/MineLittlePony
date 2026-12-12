@@ -16,9 +16,9 @@ public class TextureFlattener {
 
     public static void flatten(List<Identifier> textures, Identifier output) {
         Preconditions.checkArgument(textures.size() > 0, "Must have at least one image to flatten");
-        Minecraft.getInstance().getTextureManager().registerAndLoad(output, new SimpleTexture(output) {
+        Minecraft.getInstance().getTextureManager().registerProvider(output, new TextureProvider2d() {
             @Override
-            public TextureContents loadContents(ResourceManager resourceManager) throws IOException {
+            public TextureContents prepareState(final ResourceManager resourceManager, final Identifier identifier) throws IOException {
                 NativeImage image = NativeImage.read(resourceManager.getResourceOrThrow(textures.get(0)).open());
 
                 for (int i = 1; i < textures.size(); i++) {

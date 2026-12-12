@@ -25,14 +25,18 @@ import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.FriendsButton;
 import net.minecraft.client.gui.components.debug.*;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.Registry;
 import net.minecraft.core.Vec3i;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.packs.PackType;
 
 import org.apache.logging.log4j.LogManager;
@@ -48,8 +52,9 @@ public class MineLittlePony implements ClientModInitializer {
     public static final String DEFAULT_NAMESPACE = "minelittlepony";
     public static final Logger LOGGER = LogManager.getLogger("MineLittlePony");
 
-    public static final Identifier PONY_HITBOXES_DEBUG_HUD_ENTRY = id("pony_hitboxes");
-    public static final Identifier PONY_FILLYCAM_RAYS_DEBUG_HUD_ENTRY = id("pony_fillycam_rays");
+    public static final ResourceKey<DebugScreenEntry> PONY_HITBOXES_DEBUG_HUD_ENTRY = key(ClientRegistries.DEBUG_SCREEN_ENTRY, "pony_hitboxes");
+    public static final ResourceKey<DebugScreenEntry> PONY_FILLYCAM_RAYS_DEBUG_HUD_ENTRY = key(ClientRegistries.DEBUG_SCREEN_ENTRY, "pony_fillycam_rays");
+    public static final ResourceKey<DebugScreenEntry> PONY_ENTITY_RENDERERS_HUD_ENTRY = key(ClientRegistries.DEBUG_SCREEN_ENTRY, "entity_renderers");
     private static final Identifier PONY_BUTTON_ICON = id("textures/gui/pony.png");
 
     private PonyManagerImpl ponyManager;
@@ -78,6 +83,10 @@ public class MineLittlePony implements ClientModInitializer {
         return Identifier.fromNamespaceAndPath(DEFAULT_NAMESPACE, name);
     }
 
+    public static <T> ResourceKey<T> key(ResourceKey<Registry<T>> registry, String name) {
+        return ResourceKey.create(registry, id(name));
+    }
+
     @Override
     public void onInitializeClient() {
         hasHdSkins = FabricLoader.getInstance().isModLoaded("hdskins");
@@ -88,9 +97,9 @@ public class MineLittlePony implements ClientModInitializer {
         variatedTextures = new VariatedTextureSupplier();
 
         KeyMappingHelper.registerKeyMapping(keyBinding);
-        DebugScreenEntries.register(PONY_HITBOXES_DEBUG_HUD_ENTRY, new DebugEntryNoop());
-        DebugScreenEntries.register(PONY_FILLYCAM_RAYS_DEBUG_HUD_ENTRY, new DebugEntryNoop());
-        DebugScreenEntries.register(PonyEntityRenderersDebugEntry.ID, new PonyEntityRenderersDebugEntry());
+        Registry.register(BuiltInClientRegistries.DEBUG_SCREEN_ENTRY, PONY_HITBOXES_DEBUG_HUD_ENTRY, new DebugEntryNoop());
+        Registry.register(BuiltInClientRegistries.DEBUG_SCREEN_ENTRY, PONY_FILLYCAM_RAYS_DEBUG_HUD_ENTRY, new DebugEntryNoop());
+        Registry.register(BuiltInClientRegistries.DEBUG_SCREEN_ENTRY, PONY_ENTITY_RENDERERS_HUD_ENTRY, new PonyEntityRenderersDebugEntry());
 
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(PonyManagerImpl.ID, ponyManager);
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(VariatedTextureSupplier.ID, variatedTextures);

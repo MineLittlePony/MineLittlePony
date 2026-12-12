@@ -117,7 +117,7 @@ public interface QuadrupedalArmPosing<
     static <T extends HumanoidRenderState & PonyModel.AttributedHolder> void spyglass(T state, ModelPart head, ModelPart arm, HumanoidArm side) {
         float addedPitch = state.isCrouching ? -0.2617994F : 0;
         float minPitch = state.isCrouching ? -1.8F : -2.4F;
-        arm.xRot = Mth.clamp(head.xRot - 1.9198622F - addedPitch, minPitch, 3.3F);
+        arm.xRot = Math.clamp(head.xRot - 1.9198622F - addedPitch, minPitch, 3.3F);
         arm.yRot = head.yRot;
 
         if (state.isCrouching) {
@@ -146,7 +146,7 @@ public interface QuadrupedalArmPosing<
 
     static <T extends HumanoidRenderState & PonyModel.AttributedHolder> void blowHorn(T state, ModelPart head, ModelPart arm, HumanoidArm side) {
         @Sigma float sigma = sigmaOf(side);
-        arm.xRot = Mth.clamp(head.xRot, -0.55f, 1.2f) - 1.7835298f;
+        arm.xRot = Math.clamp(head.xRot, -0.55f, 1.2f) - 1.7835298f;
         arm.yRot = head.yRot - 0.1235988f * sigma;
         arm.y += 3;
         arm.zRot += 0.3F * -state.walkAnimationPos * sigma;

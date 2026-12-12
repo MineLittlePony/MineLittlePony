@@ -73,7 +73,7 @@ public final class PonyPosture {
 
     public static boolean isPartiallySubmerged(LivingEntity entity) {
         return entity.isUnderWater()
-                || entity.level().getBlockState(entity.blockPosition()).getFluidState().is(FluidTags.WATER);
+                || entity.level().getBlockState(entity.blockPosition()).getFluidState().is(FluidTags.SWIMMABLE);
     }
 
     public static boolean isSitting(LivingEntity entity) {
