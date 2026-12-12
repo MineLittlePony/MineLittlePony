@@ -17,11 +17,11 @@
 					},
 					"snout": {
 						"data": "minelittlepony:components/snout",
-						"implementation": "com.minelittlepony.client.model.part.PonySnout"
+						"implementation": "minelittlepony:snout"
 					},
 					"ears": {
 						"data": "minelittlepony:components/bat_ears",
-						"implementation": "com.minelittlepony.client.model.part.PonyEars",
+						"implementation": "minelittlepony:ears",
 						"locals": {
 							"ear_shortening": "#global_ear_shortening"
 						}
@@ -37,7 +37,7 @@
 		},
 		"wings": {
 			"data": "minelittlepony:components/bat_wings",
-			"implementation": "com.minelittlepony.client.model.part.PonyWings"
+			"implementation": "minelittlepony:wings"
 		}
 	}
 }

@@ -17,21 +17,24 @@
 						{ "from": [-4, -6, -13], "size": [ 8,  8,  8] }
 					]
 				},
-				"snout": { "data": "minelittlepony:components/snout", "implementation": "com.minelittlepony.client.model.part.PonySnout" },
+				"snout": {
+					"data": "minelittlepony:components/snout",
+					"implementation": "minelittlepony:snout"
+				},
 				"ears": {
-				  "data": "minelittlepony:components/ears",
-				  "implementation": "com.minelittlepony.client.model.part.PonyEars",
-				  "locals": {
-				    "ear_shortening": "#global_ear_shortening"
-				  }
-			  },
-        "hat": {
-          "texture": { "u": 32, "v": 0 },
-          "dilate": ["#head_elongation", "#head_elongation", 0],
-          "cubes": [
-            { "from": [-4, -6, -6], "size": [ 8,  8,  8], "dilate": 0.5 }
-          ]
-        },
+					"data": "minelittlepony:components/ears",
+					"implementation": "minelittlepony:ears",
+					"locals": {
+						"ear_shortening": "#global_ear_shortening"
+					}
+				},
+				"hat": {
+					"texture": { "u": 32, "v": 0 },
+					"dilate": ["#head_elongation", "#head_elongation", 0],
+					"cubes": [
+						{ "from": [-4, -6, -6], "size": [ 8,  8,  8], "dilate": 0.5 }
+					]
+				},
 				"bristles": {
 					"texture": {"u": 56, "v": 32},
 					"rotate": [17, 0, 0],

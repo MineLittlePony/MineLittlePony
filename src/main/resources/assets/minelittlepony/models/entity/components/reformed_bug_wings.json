@@ -1,0 +1,49 @@
+{
+	"data": {
+		"left_wing": {
+			"implementation": "minelittlepony:wing",
+			"data": {
+				"folded": "#extended",
+				"extended": {
+					"texture": {"u": 56, "v": 19, "w": 64, "h": 64},
+					"pivot": [2.49, 5.28, 4],
+					"rotate": [30, 0, 0],
+					"children": {
+						"primary": {
+							"type": "mson:planar",
+							"east": [-0.5, 0, -7, 8, 16, 56, 16]
+						},
+						"secondary": {
+							"type": "mson:planar",
+							"rotate": [-1, 0.3, -10],
+							"east": [1, 0, -5, 8, 16, 56, 16]
+						}
+					}
+				}
+			}
+		},
+		"right_wing": {
+			"implementation": "minelittlepony:wing",
+			"data": {
+				"folded": "#extended",
+				"extended": {
+					"texture": {"u": 56, "v": 19, "w": 64, "h": 64},
+					"pivot": [-2.49, 5.28, 4],
+					"rotate": [30, 0, 0],
+					"children": {
+						"primary": {
+							"type": "mson:planar",
+							"west": [0.5, 0, -7, 8, 16, 56, 16, true, false]
+						},
+						"secondary": {
+							"type": "mson:planar",
+							"rotate": [-1, -0.3, 10],
+							"west": [-1, 0, -5, 8, 16, 56, 16, true, false]
+						}
+					}
+				}
+			}
+		},
+		"legacy_right_wing": "#right_wing"
+	}
+}

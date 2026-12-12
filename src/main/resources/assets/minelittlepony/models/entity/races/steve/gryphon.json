@@ -5,7 +5,7 @@
   },
   "data": {
     "tail": {
-      "implementation": "com.minelittlepony.client.model.part.LionTail",
+      "implementation": "minelittlepony:lion_tail",
       "data": "minelittlepony:components/lion_tail"
     },
     "left_arm": {

@@ -15,10 +15,9 @@ import com.minelittlepony.client.model.armour.PonyArmourStandModel;
 import com.minelittlepony.client.model.entity.*;
 import com.minelittlepony.client.model.entity.race.*;
 import com.minelittlepony.client.model.gear.*;
+import com.minelittlepony.client.model.part.*;
 import com.minelittlepony.common.util.Untyped;
-import com.minelittlepony.mson.api.ModelKey;
-import com.minelittlepony.mson.api.Mson;
-import com.minelittlepony.mson.api.MsonModel;
+import com.minelittlepony.mson.api.*;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -120,7 +119,17 @@ public final class ModelType {
         return GEAR_MODELS.entrySet().stream();
     }
 
-    public static void bootstrap() { }
+    public static void bootstrap() {
+        Mson.getInstance().registerSlotType(MineLittlePony.id("snout"), InstanceCreator.ofFunction(PonySnout.class, PonySnout::new));
+        Mson.getInstance().registerSlotType(MineLittlePony.id("ears"), InstanceCreator.ofFunction(PonyEars.class, PonyEars::new));
+        Mson.getInstance().registerSlotType(MineLittlePony.id("tail"), InstanceCreator.ofFunction(PonyTail.class, PonyTail::new));
+        Mson.getInstance().registerSlotType(MineLittlePony.id("tail_segment"), InstanceCreator.ofFunction(PonyTail.Segment.class, PonyTail.Segment::new));
+        Mson.getInstance().registerSlotType(MineLittlePony.id("horn"), InstanceCreator.ofFunction(UnicornHorn.class, UnicornHorn::new));
+        Mson.getInstance().registerSlotType(MineLittlePony.id("wings"), InstanceCreator.ofFunction(PonyWings.class, PonyWings::new));
+        Mson.getInstance().registerSlotType(MineLittlePony.id("wing"), InstanceCreator.ofFunction(PonyWings.Wing.class, PonyWings.Wing::new));
+        Mson.getInstance().registerSlotType(MineLittlePony.id("lion_tail"), InstanceCreator.ofFunction(LionTail.class, LionTail::new));
+        Mson.getInstance().registerSlotType(MineLittlePony.id("fish_tail"), InstanceCreator.ofFunction(SeaponyTail.class, SeaponyTail::new));
+    }
 
     public record GearModelKey<T extends Gear<?>>(ModelKey<T> key, MsonModel.Factory<T> constructor) {
         public T createModel() {

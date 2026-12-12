@@ -11,13 +11,13 @@
 				"snout": {
 					"type": "mson:slot",
 					"name": "snout",
-					"implementation": "com.minelittlepony.client.model.part.PonySnout",
+					"implementation": "minelittlepony:snout",
 					"data": "minelittlepony:components/snout"
 				},
 				"ears": {
 					"type": "mson:slot",
 					"name": "ears",
-					"implementation": "com.minelittlepony.client.model.part.PonyEars",
+					"implementation": "minelittlepony:ears",
 					"data": "minelittlepony:components/ears",
           "locals": {
             "ear_shortening": "#global_ear_shortening"
@@ -33,7 +33,7 @@
 				"bat_ears": {
 					"type": "mson:slot",
 					"name": "bat_ears",
-					"implementation": "com.minelittlepony.client.model.part.PonyEars",
+					"implementation": "minelittlepony:ears",
 					"data": "minelittlepony:components/bat_ears",
           "locals": {
             "ear_shortening": "#global_ear_shortening"
@@ -42,7 +42,7 @@
 				"horn": {
 					"type": "mson:slot",
 					"name": "horn",
-					"implementation": "com.minelittlepony.client.model.part.UnicornHorn",
+					"implementation": "minelittlepony:horn",
 					"data": "minelittlepony:components/horn"
 				}
 			}
@@ -50,7 +50,7 @@
 		"bat_wings": {
 			"type": "mson:slot",
 			"name": "bat_wings",
-			"implementation": "com.minelittlepony.client.model.part.PonyWings",
+			"implementation": "minelittlepony:wings",
 			"data": "minelittlepony:components/bat_wings"
 		},
 		"apron": {

@@ -29,11 +29,11 @@
           ]
         },
         "snout": {
-          "implementation": "com.minelittlepony.client.model.part.PonySnout",
+          "implementation": "minelittlepony:snout",
           "data": "minelittlepony:components/beak"
         },
         "ears": {
-          "implementation": "com.minelittlepony.client.model.part.PonyEars",
+          "implementation": "minelittlepony:ears",
           "data": "minelittlepony:components/ears"
         },
         "hat": {
@@ -48,7 +48,7 @@
     },
     "wings": {
       "data": "minelittlepony:components/gryphon_wings",
-      "implementation": "com.minelittlepony.client.model.part.PonyWings"
+      "implementation": "minelittlepony:wings"
     },
     "left_arm": {
       "pivot": ["#arm_rotation_x", "#arm_rotation_y", "#arm_rotation_z"],

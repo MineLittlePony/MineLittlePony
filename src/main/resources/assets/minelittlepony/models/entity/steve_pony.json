@@ -37,11 +37,11 @@
 					]
 				},
 				"snout": {
-					"implementation": "com.minelittlepony.client.model.part.PonySnout",
+					"implementation": "minelittlepony:snout",
 					"data": "minelittlepony:components/snout"
 				},
 				"ears": {
-					"implementation": "com.minelittlepony.client.model.part.PonyEars",
+					"implementation": "minelittlepony:ears",
 					"data": "minelittlepony:components/ears",
 					"locals": {
 						"ear_shortening": "#global_ear_shortening"
@@ -196,7 +196,7 @@
 		"tail": {
 			"type": "mson:slot",
 			"name": "tail",
-			"implementation": "com.minelittlepony.client.model.part.PonyTail",
+			"implementation": "minelittlepony:tail",
 			"data": "minelittlepony:components/tail"
 		},
 		"right_arm": {

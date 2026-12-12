@@ -17,7 +17,7 @@
 				},
 				"snout": {
 				  "data": "minelittlepony:components/snout",
-				  "implementation": "com.minelittlepony.client.model.part.PonySnout"
+				  "implementation": "minelittlepony:snout"
 			  },
 				"ears": {
 					"locals": {
@@ -25,7 +25,7 @@
 						"ear_spread": 3
 					},
 					"data": "minelittlepony:components/ears",
-					"implementation": "com.minelittlepony.client.model.part.PonyEars"
+					"implementation": "minelittlepony:ears"
 				},
 				"horn": {
 					"locals": {
@@ -33,7 +33,7 @@
 						"scale": 0.5
 					},
 					"data": "minelittlepony:components/horn",
-					"implementation": "com.minelittlepony.client.model.part.UnicornHorn"
+					"implementation": "minelittlepony:horn"
 				},
         "hat": {
           "texture": { "u": 32, "v": 0 },
@@ -76,7 +76,7 @@
       }
     },
 		"tail": {
-			"implementation": "com.minelittlepony.client.model.part.LionTail",
+			"implementation": "minelittlepony:lion_tail",
 			"data": "minelittlepony:components/lion_tail"
 		}
 	}

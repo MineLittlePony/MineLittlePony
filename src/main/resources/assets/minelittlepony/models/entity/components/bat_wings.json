@@ -5,7 +5,7 @@
 	},
 	"data": {
 		"left_wing": {
-			"implementation": "com.minelittlepony.client.model.part.PonyWings$Wing",
+			"implementation": "minelittlepony:wing",
 			"data": {
 				"folded": {
 					"texture": {"u": 60, "v": 43, "w": 64, "h": 64},
@@ -116,7 +116,7 @@
 			}
 		},
 		"right_wing": {
-			"implementation": "com.minelittlepony.client.model.part.PonyWings$Wing",
+			"implementation": "minelittlepony:wing",
 			"data": {
 				"folded": {
 					"texture": {"u": 60, "v": 43, "w": 64, "h": 64},
