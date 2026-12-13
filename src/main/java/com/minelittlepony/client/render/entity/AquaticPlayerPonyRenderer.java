@@ -14,6 +14,7 @@ import com.minelittlepony.client.render.entity.state.PlayerPonyRenderState;
 import com.minelittlepony.common.util.Untyped;
 import com.minelittlepony.util.MathUtil;
 
+import java.util.Optional;
 import java.util.function.Predicate;
 
 public class AquaticPlayerPonyRenderer<Player extends Avatar & ClientAvatarEntity> extends FormChangingPlayerPonyRenderer<Player> {
@@ -33,13 +34,10 @@ public class AquaticPlayerPonyRenderer<Player extends Avatar & ClientAvatarEntit
         @Override
         public void updateState(ItemModelResolver resolver, LivingEntity entity, Models<?> model, Pony pony, ModelAttributes.Mode mode) {
             super.updateState(resolver, entity, model, pony, mode);
-            Identifier skinOverride = getSkinOverride(Untyped.cast(entity));
-            yOffset += skinOverride != null ? (0.6 + (isCrouching ? 0.125 : 0)) : 0;
-            pose = Pose.STANDING;
-            isCrouching = false;
-            attributes.isCrouching = false;
+
             if (!isPreviewModel) {
-                float state = skinOverride != null ? 100 : 0;
+                Optional<Identifier> skinOverride = getSkinOverride(Untyped.cast(entity));
+                float state = skinOverride.isPresent() ? 100 : 0;
                 float interpolated = attributes.getMainInterpolator().interpolate("seapony_state", state, 5);
 
                 if (!MathUtil.compareFloats(interpolated, state)) {
@@ -50,7 +48,7 @@ public class AquaticPlayerPonyRenderer<Player extends Avatar & ClientAvatarEntit
                     entity.level().addParticle(ParticleTypes.END_ROD, x, y, z, 0, 0, 0);
                 }
 
-                if (!isPreviewModel && skinOverride != null && entity.getDeltaMovement().length() > 0.1F) {
+                if (skinOverride.isPresent() && entity.getDeltaMovement().length() > 0.1F) {
                     double x = entity.level().getRandom().triangle(entity.getX(), 1);
                     double y = entity.level().getRandom().triangle(entity.getY(), 1);
                     double z = entity.level().getRandom().triangle(entity.getZ(), 1);

@@ -7,6 +7,7 @@ import net.minecraft.world.entity.Avatar;
 
 import com.minelittlepony.api.pony.*;
 
+import java.util.Optional;
 import java.util.function.Predicate;
 
 
@@ -23,11 +24,14 @@ public class FormChangingPlayerPonyRenderer<Player extends Avatar & ClientAvatar
 
     @Override
     public Pony getEntityPony(Player entity) {
-        Identifier skinOverride = getSkinOverride(entity);
-        return skinOverride == null ? super.getEntityPony(entity) : Pony.getManager().getPony(skinOverride);
+        return getEntityPonyOverride(entity).orElse(super.getEntityPony(entity));
     }
 
-    protected Identifier getSkinOverride(Player player) {
-        return formModifierPredicate.test(player) ? SkinsProxy.getInstance().getSkin(alternateFormSkinId, player).orElse(null) : null;
+    public Optional<Pony> getEntityPonyOverride(Player entity) {
+        return getSkinOverride(entity).map(Pony.getManager()::getPony).filter(pony -> !pony.race().isHuman());
+    }
+
+    protected Optional<Identifier> getSkinOverride(Player player) {
+        return formModifierPredicate.test(player) ? SkinsProxy.getInstance().getSkin(alternateFormSkinId, player) : Optional.empty();
     }
 }
