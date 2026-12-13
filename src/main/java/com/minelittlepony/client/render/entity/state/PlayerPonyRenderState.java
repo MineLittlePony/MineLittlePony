@@ -10,6 +10,7 @@ import net.minecraft.world.phys.Vec3;
 
 import com.minelittlepony.api.model.*;
 import com.minelittlepony.api.pony.*;
+import com.minelittlepony.api.pony.meta.Race;
 import com.minelittlepony.api.pony.meta.Wearable;
 
 import java.util.HashMap;
@@ -30,6 +31,14 @@ public class PlayerPonyRenderState extends PonyRenderState {
 
         super.updateState(resolver, entity, models, pony, mode);
         yOffset = 0;
+
+        if (pony.race() == Race.SEAPONY) {
+            yOffset += 0.6 + (isCrouching ? 0.125 : 0);
+            pose = Pose.STANDING;
+            isCrouching = false;
+            attributes.isCrouching = false;
+        }
+
         if (entity.isPassenger()) {
             Vec3 attachment = entity.getDimensions(entity.getPose()).attachments().getNullable(EntityAttachment.VEHICLE, 0, 0);
             if (attachment != null) {
