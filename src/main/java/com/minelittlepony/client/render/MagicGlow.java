@@ -124,11 +124,12 @@ public interface MagicGlow {
         }
 
         // Sodium
-        // https://github.com/CaffeineMC/sodium/blob/dev/common/src/main/java/net/caffeinemc/mods/sodium/mixin/core/render/immediate/consumer/SheetedDecalTextureGeneratorMixin.java
-        // @Override
-        public boolean canUseIntrinsics() {
-            return false;
-        }
+        // https://github.com/CaffeineMC/sodium/blob/dev/common/src/api/java/net/caffeinemc/mods/sodium/api/vertex/buffer/VertexBufferWriter.java#L9
+        public boolean canUseIntrinsics() { return false; }
+        public boolean canUseIntrinsics(VertexFormat format) { return false; }
+        public boolean sodium$canUseIntrinsics() { return false; }
+        public boolean sodium$canUseIntrinsics(VertexFormat format) { return false; }
+        // End Sodium
     }
 
     static class MagicGlowOverlayVertexConsumer extends OverlayVertexConsumer {
@@ -165,10 +166,11 @@ public interface MagicGlow {
         }
 
         // Sodium
-        // https://github.com/CaffeineMC/sodium/blob/dev/common/src/main/java/net/caffeinemc/mods/sodium/mixin/core/render/immediate/consumer/SheetedDecalTextureGeneratorMixin.java
-        // @Override
-        public boolean canUseIntrinsics() {
-            return false;
-        }
+        // https://github.com/CaffeineMC/sodium/blob/dev/common/src/api/java/net/caffeinemc/mods/sodium/api/vertex/buffer/VertexBufferWriter.java#L9
+        public boolean canUseIntrinsics() { return false; }
+        public boolean canUseIntrinsics(VertexFormat format) { return false; }
+        public boolean sodium$canUseIntrinsics() { return false; }
+        public boolean sodium$canUseIntrinsics(VertexFormat format) { return false; }
+        // End Sodium
     }
 }
