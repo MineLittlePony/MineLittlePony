@@ -41,6 +41,11 @@ public class MineLPHDSkins extends ClientSkinsProxy implements ClientModInitiali
     static final Map<SkinType, Wearable> WEARABLE_TYPES = new HashMap<>();
 
     @Override
+    protected int priority() {
+        return 2;
+    }
+
+    @Override
     public void onInitializeClient() {
         PonySettingsScreen.buttonFactory = this::renderOption;
 
