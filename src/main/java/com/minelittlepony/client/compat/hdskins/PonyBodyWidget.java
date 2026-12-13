@@ -169,6 +169,5 @@ public class PonyBodyWidget extends PlayerBodyWidget<PonyBodyWidget.State> {
 
             return Optional.empty();
         }
-
     }
 }
