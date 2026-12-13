@@ -9,6 +9,11 @@ import com.minelittlepony.api.pony.SkinsProxy;
 import com.mojang.authlib.GameProfile;
 
 public class ClientSkinsProxy extends SkinsProxy {
+    @Override
+    protected int priority() {
+        return 1;
+    }
+
     @Nullable
     public Identifier getSkinTexture(GameProfile profile) {
         return MinecraftClient.getInstance().getSkinProvider().getSkinTextures(profile).texture();
