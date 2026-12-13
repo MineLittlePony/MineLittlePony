@@ -19,10 +19,7 @@ import com.minelittlepony.client.model.part.*;
 import com.minelittlepony.common.util.Untyped;
 import com.minelittlepony.mson.api.*;
 
-import org.jetbrains.annotations.Nullable;
-
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 import java.util.function.BiFunction;
 import java.util.stream.Stream;
 
@@ -110,9 +107,8 @@ public final class ModelType {
         return new ModelKeyImpl<T>(MineLittlePony.id(name), constructor);
     }
 
-    @Nullable
     public static <T extends Model<?> & PonyModel<?>> PlayerModelKey<T> getPlayerModel(Race race) {
-        return Untyped.cast(PLAYER_MODELS.get(race));
+        return Objects.requireNonNull(Untyped.cast(PLAYER_MODELS.get(Objects.requireNonNull(race, "race was null"))), "No player model registered for race: " + race);
     }
 
     public static Stream<Map.Entry<Wearable, GearModelKey<? extends Gear<?>>>> getWearables() {
