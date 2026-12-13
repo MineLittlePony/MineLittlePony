@@ -67,6 +67,7 @@ dependencies {
     modImplementation "com.terraformersmc:modmenu:${project.modmenu_version}"
 
     if (project.use_sodium == '1') {
+        modApi fabricApi.module("fabric-renderer-api-v1", project.fabric_version)
         modCompileOnly "maven.modrinth:sodium:${project.sodium_version}", { exclude group: "net.fabricmc.fabric-api" }
         if (project.use_iris == '1') {
             modCompileOnly "maven.modrinth:iris:${project.iris_version}", { exclude group: "net.fabricmc.fabric-api" }
