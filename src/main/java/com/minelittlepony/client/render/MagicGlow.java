@@ -1,11 +1,15 @@
 package com.minelittlepony.client.render;
 
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.RenderPhase;
 import net.minecraft.client.render.VertexFormats;
+import net.minecraft.client.texture.*;
 import net.minecraft.util.*;
 import net.minecraft.util.math.ColorHelper;
+
+import org.jetbrains.annotations.Nullable;
 
 import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
@@ -13,12 +17,13 @@ import com.mojang.blaze3d.platform.DepthTestFunction;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.google.common.base.Suppliers;
 import net.minecraft.client.render.*;
-import net.minecraft.client.texture.SpriteAtlasTexture;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.client.util.math.MatrixStack.Entry;
 
 import java.util.function.*;
 
+import com.minelittlepony.client.MineLittlePony;
+import com.minelittlepony.client.compat.iris.IrisApiCompat;
 import com.minelittlepony.common.util.render.RenderLayerUtil;
 
 public interface MagicGlow {
@@ -39,6 +44,16 @@ public interface MagicGlow {
                 .build()
         );
 
+    Identifier NO_TEXTURE_ID = MineLittlePony.id("magic_solid");
+    Supplier<Identifier> EMPTY_TEXTURE = Suppliers.memoize(() -> {
+        NativeImage image = new NativeImage(1, 1, false);
+        image.setColor(0, 0, Colors.WHITE);
+        var texture = new NativeImageBackedTexture(() -> "Solid Color", image);
+        texture.upload();
+        MinecraftClient.getInstance().getTextureManager().registerTexture(NO_TEXTURE_ID, texture);
+        return NO_TEXTURE_ID;
+    });
+
     Supplier<RenderLayer> MAGIC = Suppliers.memoize(() -> {
         return RenderLayer.of("mlp_magic_glow", 1536, false, true, RenderPipelines.ENTITY_EYES, RenderLayer.MultiPhaseParameters.builder()
                 .lightmap(RenderPhase.DISABLE_LIGHTMAP)
@@ -47,8 +62,8 @@ public interface MagicGlow {
                 .build(false));
     });
 
-    Function<Identifier, RenderLayer> TINTED_LAYER = Util.memoize(texture -> {
-        return RenderLayer.of("mlp_tint_layer", 1536, false, true, RenderPipelines.ENTITY_EYES, RenderLayer.MultiPhaseParameters.builder()
+    BiFunction<Boolean, Identifier, RenderLayer> TEXTURED = Util.memoize((shaders, texture) -> {
+        return RenderLayer.of("mlp_tint_layer", 1536, false, true, shaders ? RenderPipelines.ENTITY_EYES : ENTITY_MAGIC_GLOW_PIPELINE, RenderLayer.MultiPhaseParameters.builder()
                 .texture(new RenderPhase.Texture(texture, TriState.DEFAULT, false))
                 .lightmap(RenderPhase.DISABLE_LIGHTMAP)
                 .layering(RenderPhase.VIEW_OFFSET_Z_LAYERING)
@@ -57,11 +72,11 @@ public interface MagicGlow {
     });
 
     public static RenderLayer getRenderLayer() {
-        return MAGIC.get();
+        return getTextured(EMPTY_TEXTURE.get());
     }
 
-    public static RenderLayer getTextured(Identifier texture) {
-        return TINTED_LAYER.apply(texture);
+    public static RenderLayer getTextured(@Nullable Identifier texture) {
+        return TEXTURED.apply(IrisApiCompat.areShadersEnabled(), texture == null ? EMPTY_TEXTURE.get() : texture);
     }
 
     @SuppressWarnings("deprecation")
