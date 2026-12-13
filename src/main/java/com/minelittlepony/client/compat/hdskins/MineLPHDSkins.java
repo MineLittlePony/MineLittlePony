@@ -10,6 +10,7 @@ import com.minelittlepony.hdskins.HDSkinsServer;
 import com.minelittlepony.hdskins.client.*;
 import com.minelittlepony.hdskins.client.ducks.ClientPlayerInfo;
 import com.minelittlepony.hdskins.client.gui.GuiSkins;
+import com.minelittlepony.hdskins.client.gui.PanoramaRegistry;
 import com.minelittlepony.hdskins.profile.SkinType;
 
 import java.util.*;
@@ -55,6 +56,10 @@ public class MineLPHDSkins extends ClientSkinsProxy implements ClientModInitiali
         SkinCacheClearCallback.EVENT.register(() -> {
             MineLittlePony.getInstance().getManager().clearCache();
         });
+
+        for (var panorama : GuiSkinsMineLP.PANORAMAS) {
+            PanoramaRegistry.INSTANCE.register(panorama);
+        }
 
         // Ponify the skins GUI.
         GuiSkins.setSkinsGui(GuiSkinsMineLP::new);

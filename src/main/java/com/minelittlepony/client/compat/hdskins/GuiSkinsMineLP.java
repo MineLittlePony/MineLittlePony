@@ -18,7 +18,7 @@ import com.minelittlepony.hdskins.profile.SkinType;
  * Skin uploading GUI. Usually displayed over the main menu.
  */
 class GuiSkinsMineLP extends GuiSkins {
-    private static final Identifier[] PANORAMAS = new Identifier[] {
+    public static final Identifier[] PANORAMAS = new Identifier[] {
         MineLittlePony.id("textures/cubemap/sugarcubecorner"),
         MineLittlePony.id("textures/cubemap/quillsandsofas"),
         MineLittlePony.id("textures/cubemap/sweetappleacres")
