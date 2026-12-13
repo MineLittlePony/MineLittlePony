@@ -33,6 +33,15 @@ class PonifiedDualCarouselWidget extends DualCarouselWidget<PonyBodyWidget.State
             return super.getDefaultSkin(SkinType.SKIN, modelVariant);
         }
 
+        if (type == SkinType.SKIN) {
+            if (getActiveSkinType() == MineLPHDSkins.seaponySkinType) {
+                return NativeImageFilters.GREYSCALE.load(SeaponyRenderer.SEAPONY, SeaponyRenderer.SEAPONY, getExclusion());
+            }
+            if (getActiveSkinType() == MineLPHDSkins.nirikSkinType) {
+                return super.getDefaultSkin(SkinType.SKIN, modelVariant);
+            }
+        }
+
         Wearable wearable = MineLPHDSkins.WEARABLE_TYPES.getOrDefault(type, Wearable.NONE);
 
         if (wearable != Wearable.NONE) {

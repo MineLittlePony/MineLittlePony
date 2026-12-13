@@ -38,7 +38,12 @@ public class PonyBodyWidget extends PlayerBodyWidget<PonyBodyWidget.State> {
         super.updateState(xPosition, yPosition, mouseX, mouseY, tickDelta);
 
         boolean sneaking = playerState.isInSneakingPose;
-        Pony pony = Pony.getManager().getPony(skins.get(SkinType.SKIN).getId());
+        SkinType bodySkinType = SkinType.SKIN;
+        if ((skins.getPosture().getActiveSkinType() == MineLPHDSkins.seaponySkinType && skins.get(MineLPHDSkins.seaponySkinType).isReady())
+            || (skins.getPosture().getActiveSkinType() == MineLPHDSkins.nirikSkinType && skins.get(MineLPHDSkins.nirikSkinType).isReady())) {
+            bodySkinType = skins.getPosture().getActiveSkinType();
+        }
+        Pony pony = Pony.getManager().getPony(skins.get(bodySkinType).getId());
 
         playerState.attributes.updateLivingState(null, pony, ModelAttributes.Mode.OTHER);
         playerState.attributes.isSitting = playerState.hasVehicle;
